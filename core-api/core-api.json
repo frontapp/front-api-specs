@@ -754,7 +754,7 @@
           "avg_smart_qa_score",
           "num_touched_segments_agent",
           "num_segments_with_agent_reply",
-          "pct_conversations_with_agent_reply",
+          "pct_segments_with_agent_reply",
           "num_agent_escalated_segments",
           "pct_agent_escalated_segments",
           "num_resolved_segments_standard",

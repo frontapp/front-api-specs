@@ -2816,6 +2816,7 @@
               "sending_error",
               "message_bounce_error",
               "conversations_merged",
+              "conversation_split",
               "link_added",
               "link_removed",
               "custom_field_updated",

@@ -737,6 +737,7 @@
           "num_archived_segments",
           "num_archived_segments_with_reply",
           "num_resolved_segments",
+          "num_resolved_segments_with_reply",
           "num_unresolved_active_segments",
           "num_reopened_segments",
           "num_assigned_segments",

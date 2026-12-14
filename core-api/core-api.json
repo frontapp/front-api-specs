@@ -713,7 +713,7 @@
         "enum": [
           "num_new_segments",
           "num_active_accounts",
-          "num_active_segments_full",
+          "num_active_segments",
           "num_moved_into_inbox",
           "num_moved_out_of_inbox",
           "pct_tagged_conversations",

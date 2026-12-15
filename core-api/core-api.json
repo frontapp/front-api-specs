@@ -278,7 +278,7 @@
         "properties": {
           "columns": {
             "type": "array",
-            "description": "List of the columns to include in the export.\n\n**Fixed columns** are plain strings selected from the predefined list (e.g., `\"Message ID\"`).\n\n**Parameterized columns** require an additional parameter and must be specified as an object\nwith `name` and `id` fields. Supported parameterized prefixes:\n  - `Time spent in Ticket Status` — `id` is the ticket status public API ID (e.g., `sts_123`)\n  - `Transitions to Ticket Status` — `id` is the ticket status public API ID (e.g., `sts_123`)\n  - `Smart QA score` — `id` is the Smart QA criteria name (e.g., `Comprehension`)\n  - `Custom Field` — `id` is the custom field public API ID (e.g., `fld_456`)\n  - `Updated Custom Field` — `id` is the custom field public API ID (e.g., `fld_456`)\n\n`Attributed to` is a legacy column, replaced by `Attributed teammates`.\n\nExample: `[\"Message ID\", {\"name\": \"Time spent in Ticket Status\", \"id\": \"sts_123\"}, {\"name\": \"Smart QA score\", \"id\": \"Comprehension\"}]`\n",
+            "description": "List of the columns to include in the export.\n\n**Fixed columns** are plain strings selected from the predefined list (e.g., `\"Message ID\"`).\n\n**Parameterized columns** require an additional parameter and must be specified as an object\nwith `name` and `id` fields. Supported parameterized prefixes:\n  - `Time spent in Ticket Status` — `id` is the ticket status public API ID (e.g., `sts_123`)\n  - `Transitions to Ticket Status` — `id` is the ticket status public API ID (e.g., `sts_123`)\n  - `Smart QA score` — `id` is a preset Smart QA criteria name (e.g., `Comprehension`) or a criterion public API ID (e.g., `qac_123`)\n  - `Custom Field` — `id` is the custom field public API ID (e.g., `fld_456`)\n  - `Updated Custom Field` — `id` is the custom field public API ID (e.g., `fld_456`)\n\n`Attributed to` is a legacy column, replaced by `Attributed teammates`.\n\nExample: `[\"Message ID\", {\"name\": \"Time spent in Ticket Status\", \"id\": \"sts_123\"}, {\"name\": \"Smart QA score\", \"id\": \"Comprehension\"}, {\"name\": \"Smart QA score\", \"id\": \"qac_123\"}]`\n",
             "items": {
               "oneOf": [
                 {
@@ -434,31 +434,40 @@
         }
       },
       "AnalyticsActivitiesSmartQAScoreParameters": {
-        "type": "string",
-        "enum": [
-          "Comprehension",
-          "Solution_Offered",
-          "Professionalism",
-          "Professional_Behavior",
-          "Professional_Relationship",
-          "Readability",
-          "Grammar_Spelling",
-          "General_Empathy",
-          "Cognitive_Empathy",
-          "Emotional_Empathy",
-          "Compassionate_Empathy",
-          "Tone",
-          "Adaptive_Tone",
-          "Neutral_Tone",
-          "Positive_Tone",
-          "Brevity",
-          "Demo_Offered",
-          "Information_Gathering",
-          "Upsell",
-          "Friendly",
-          "Greeting_Offered",
-          "Personalisation",
-          "Adaptability"
+        "description": "A preset Smart QA criteria name, or the public API ID of a Smart QA criterion.",
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": [
+              "Comprehension",
+              "Solution_Offered",
+              "Professionalism",
+              "Professional_Behavior",
+              "Professional_Relationship",
+              "Readability",
+              "Grammar_Spelling",
+              "General_Empathy",
+              "Cognitive_Empathy",
+              "Emotional_Empathy",
+              "Compassionate_Empathy",
+              "Tone",
+              "Adaptive_Tone",
+              "Neutral_Tone",
+              "Positive_Tone",
+              "Brevity",
+              "Demo_Offered",
+              "Information_Gathering",
+              "Upsell",
+              "Friendly",
+              "Greeting_Offered",
+              "Personalisation",
+              "Adaptability"
+            ]
+          },
+          {
+            "type": "string",
+            "pattern": "^qac_[a-z0-9]+$"
+          }
         ]
       },
       "AnalyticsExportRequest": {
